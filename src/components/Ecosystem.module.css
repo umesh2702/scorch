@@ -1,0 +1,109 @@
+.ecosystem {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-dark);
+  overflow: hidden;
+  padding: 8rem 2rem;
+}
+
+/* Subtle background lines */
+.bgLines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bgLine {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--bg-concrete-light) 30%,
+    var(--bg-concrete-light) 70%,
+    transparent 100%
+  );
+  opacity: 0.3;
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+}
+
+/* Words */
+.wordsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3em;
+  margin-bottom: 3rem;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 9rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  will-change: transform, opacity, filter;
+}
+
+/* Divider */
+.dividerLine {
+  width: 120px;
+  height: 2px;
+  margin: 0 auto 3rem;
+  transform-origin: center;
+  background: linear-gradient(
+    to right,
+    var(--accent-blue),
+    var(--accent-yellow)
+  );
+  border-radius: 1px;
+}
+
+/* Subtitle */
+.subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  will-change: transform, opacity;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ecosystem {
+    padding: 6rem 1.5rem;
+  }
+
+  .word {
+    font-size: clamp(2.5rem, 15vw, 5rem);
+  }
+
+  .wordsContainer {
+    gap: 0.15em;
+  }
+}
